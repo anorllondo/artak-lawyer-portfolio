@@ -1,0 +1,840 @@
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-style: normal; font-display: swap; src: url(./fonts/playfair-display-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0400-052F,U+2116; }
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-style: italic; font-display: swap; src: url(./fonts/playfair-display-cyrillic-wght-italic.woff2) format("woff2"); unicode-range: U+0400-052F,U+2116; }
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-style: normal; font-display: swap; src: url(./fonts/playfair-display-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-style: italic; font-display: swap; src: url(./fonts/playfair-display-latin-wght-italic.woff2) format("woff2"); unicode-range: U+0000-00FF,U+2000-206F; }
+:root {
+  /* Палитра — тёплый монохром */
+  --bg: #ffffff;          /* чистый белый холст */
+  --bone: #f7f6f3;        /* костяной/бежевый фон секций */
+  --border: #dcd8d1;      /* светло-серые границы */
+  --ink: #111111;         /* основной текст, тёмно-угольный */
+  --secondary: #65625e;   /* вторичный текст */
+  --ink-08: rgba(17, 17, 17, 0.08);
+
+  /* Типографика */
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Сетка и ритм */
+  --maxw: 1140px;
+  --gutter: 24px;
+  --radius: 10px;
+  --radius-sm: 5px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ----- Служебные раскладки ----- */
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding: 96px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section--bone {
+  background: var(--bone);
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 38px;
+  max-width: 20ch;
+}
+
+.section-lead {
+  margin-top: 18px;
+  max-width: 60ch;
+  color: var(--secondary);
+  font-size: 17px;
+}
+
+.section-head {
+  margin-bottom: 48px;
+}
+
+/* ----- Кнопки ----- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.btn:hover {
+  opacity: 0.86;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+  opacity: 1;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ----- Тэги / чипы ----- */
+
+.tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: var(--bg);
+}
+
+/* ----- Плавное появление ----- */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+
+/* ----- Плавное появление при скролле (scroll-reveal) ----- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Уважение к системной настройке «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up {
+    animation: none;
+  }
+}
+
+/* ----- Адаптив ----- */
+
+@media (max-width: 900px) {
+  .section {
+    padding: 68px 0;
+  }
+  .section-title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 15px;
+  }
+  .section-title {
+    font-size: 26px;
+  }
+  .section {
+    padding: 56px 0;
+  }
+}
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.site-header--scrolled {
+  border-bottom-color: var(--border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.brand__name {
+  font-family: var(--serif);
+  /* Кегль подобран так, чтобы высота прописных (cap-height) равнялась
+     16px — высоте квадрата логотипа. */
+  font-size: 23.9px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  /* Обрезаем строчный бокс ровно по прописным (верх — cap, низ — базовая
+     линия): верхний и нижний края букв точно совпадают с краями квадрата.
+     Поддерживается в актуальных Chrome/Safari; в старых браузерах просто
+     игнорируется (текст остаётся отцентрованным по квадрату). */
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.site-nav__link {
+  font-size: 15px;
+  color: var(--secondary);
+  transition: color 0.15s ease;
+}
+
+.site-nav__link:hover {
+  color: var(--ink);
+}
+
+/* Специфичность .btn.site-nav__cta нужна, чтобы перебить общий .btn
+   (он объявлен в index.css позже и иначе выигрывает по порядку).
+   Радиус наследуется от .btn (999px) — здесь только компактные размеры. */
+.btn.site-nav__cta {
+  padding: 9px 20px;
+  font-size: 14px;
+}
+
+/* Бургер */
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  cursor: pointer;
+  position: relative;
+}
+
+.burger__box,
+.burger__box::before,
+.burger__box::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  transform: translateX(-50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.burger__box {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.burger__box::before {
+  top: -6px;
+}
+
+.burger__box::after {
+  top: 6px;
+}
+
+.burger__box--open {
+  background: transparent;
+}
+
+.burger__box--open::before {
+  top: 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.burger__box--open::after {
+  top: 0;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 100px 0 100px;
+}
+
+.hero__title {
+  font-size: 54px;
+  max-width: 18ch;
+  margin-top: 4px;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--secondary);
+}
+
+.hero__lead {
+  margin-top: 26px;
+  max-width: 56ch;
+  font-size: 18px;
+  color: var(--secondary);
+}
+
+.hero__actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero__stats {
+  margin: 64px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+
+.hero__stat dt {
+  font-family: var(--serif);
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.hero__stat dd {
+  margin: 6px 0 0;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* ---------- Этапы (About) ---------- */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.step__n {
+  font-family: 'SF Mono', 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--secondary);
+  letter-spacing: 0.1em;
+}
+
+.step__title {
+  font-size: 22px;
+  margin: 14px 0 8px;
+}
+
+.step__text {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* ---------- Фильтры каталога ---------- */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chip--active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* Активный чип при наведении: остаётся чёрным с белым текстом.
+   Нужно явное правило, иначе .chip:hover (у него выше специфичность
+   из-за псевдокласса) перекрасил бы текст в чёрный на чёрном фоне. */
+.chip--active:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Карточки каталога ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 24px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.card__title {
+  font-size: 20px;
+  margin: 14px 0 6px;
+}
+
+.card__spec {
+  font-size: 13px;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+
+.card__text {
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+/* ---------- Калькулятор ---------- */
+
+.calc {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.calc__form {
+  display: grid;
+  gap: 22px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.field__input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field__input:focus {
+  border-color: var(--ink);
+}
+
+.field__textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.calc__result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 30px;
+}
+
+.calc__result-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.calc__total {
+  color: inherit;
+  font-family: var(--serif);
+  font-size: 44px;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin: 0 0 12px;
+}
+
+.calc__perm2 {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+}
+
+.calc__break {
+  margin: 24px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.calc__break div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+}
+
+.calc__break dt {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.calc__break dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc__cta {
+  /* auto прижимает кнопку к низу — панель результата ровно совпадает
+     по высоте с формой слева (верх и низ выровнены). */
+  margin-top: auto;
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+}
+
+/* ---------- Галерея ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gcard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.gcard:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.gcard__frame {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.gcard__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gcard__meta {
+  display: block;
+  padding: 16px 18px 20px;
+}
+
+.gcard__title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  /* Резерв под две строки — плашки с названием одинаковой высоты
+     независимо от длины заголовка. */
+  min-height: 2.6em;
+}
+
+.gcard__sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  background: var(--ink);
+  color: #fff;
+  padding: 64px 0 28px;
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.4fr;
+  gap: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Отступ над линией-разделителем. Нужна повышенная специфичность
+   (.site-footer + класс): у этого же элемента есть класс .container с
+   сокращением `padding: 0 24px`, объявленный в index.css позже — при равной
+   специфичности он обнулял бы padding-bottom. Меняй значение, чтобы сдвигать
+   линию и нижнюю строку («© … / Сочи») вниз/вверх. */
+.site-footer .site-footer__inner {
+  padding-bottom: 24px;
+}
+
+.site-footer .brand__name {
+  color: #fff;
+}
+
+.site-footer__tagline {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  max-width: 34ch;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer__nav a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+}
+
+.site-footer__nav a:hover {
+  color: #fff;
+}
+
+.site-footer__contacts p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.site-footer__req {
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-size: 13px !important;
+}
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+
+/* Отступ строки «© … / Сочи» от линии-разделителя. Специфичность повышена
+   по той же причине, что и у .site-footer__inner: у этого элемента есть класс
+   .container (`padding: 0 24px`) из index.css, который иначе обнулял бы
+   padding-top. Меняй значение, чтобы опускать/поднимать фразы. */
+.site-footer .site-footer__bottom {
+  padding-top: 15px;
+}
+
+
+/* Adaptation for the legal landing page */
+[id] { scroll-margin-top: 5.25rem; }
+.brand { font-family: var(--serif); font-weight: 600; white-space: nowrap; font-size: 1.24rem; }
+.site-nav__link { white-space: nowrap; }
+.hero__title { font-size: clamp(2.25rem, 5vw, 4.15rem); max-width: 20ch; }
+.steps { padding-left: 1.35rem; }
+.step::marker { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.card { min-width: 0; }
+.card__title { margin-top: .4rem; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; align-self: start; margin-top: .7rem; text-decoration: underline; text-underline-offset: .22em; }
+.calc__total { font-size: clamp(1.4rem, 2.8vw, 2.25rem); }
+.calc__form { align-content: start; }
+.field__input { width: 100%; min-width: 0; min-height: 44px; background: #fff; }
+.field__textarea { resize: vertical; }
+.gcard__frame { width: 100%; }
+.case-dialog { width: min(calc(100% - 2rem), 42rem); max-height: 88dvh; border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1rem, 4vw, 1.75rem); color: var(--ink); }
+.case-dialog::backdrop { background: #171511a8; }
+.case-dialog img { width: 100%; height: auto; max-height: 43dvh; object-fit: cover; border-radius: var(--radius-sm); margin: 1rem 0; }
+.case-dialog h3 { margin-bottom: .5rem; }
+.faq, .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 6vw, 5rem); }
+.faq details { border-bottom: 1px solid var(--border); padding: .7rem 0; }
+.faq summary { cursor: pointer; padding: .35rem 0; font-weight: 600; }
+.faq details p { color: var(--secondary); padding: .5rem 0; }
+.order__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bone); padding: clamp(1rem, 3vw, 1.75rem); }
+.order__form .field__input { border: 0; border-bottom: 1px solid #888179; border-radius: 0; background: transparent; }
+.order__wide { grid-column: 1 / -1; }
+.order__form button { justify-self: start; }
+.form-status:empty { position: absolute; }
+.site-footer__inner { border: 0; }
+:focus-visible { outline: 2px solid #795747; outline-offset: 3px; }
+.site-footer :focus-visible { outline-color: #f7f6f3; }
+.skip-link, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: fixed; top: 1rem; left: 1rem; width: auto; height: auto; clip-path: none; padding: .5rem 1rem; background: white; z-index: 100; }
+.reveal:focus-within { opacity: 1; transform: none; }
+
+@media (max-width: 920px) {
+  .burger { display: inline-flex; width: 44px; height: 44px; }
+  .site-nav { display: none; }
+  .site-nav--open { display: flex; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: flex-start; gap: .6rem; background: var(--bg); padding: 1rem var(--gutter); border-bottom: 1px solid var(--border); }
+  .site-nav--open a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 740px) {
+  .section { padding-block: 58px; }
+  .hero { padding-block: 64px; }
+  .cards, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calc, .faq, .order { grid-template-columns: minmax(0, 1fr); }
+  .site-footer__inner { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+}
+@media (max-width: 520px) {
+  :root { --gutter: 18px; }
+  .hero__stats, .steps, .cards, .gallery, .order__form { grid-template-columns: minmax(0, 1fr); }
+  .section-title { font-size: 30px; }
+  .hero__stats { margin-top: 40px; gap: .9rem; padding-top: 24px; }
+  .hero__stat dt { font-size: 1.24rem; }
+  .hero__stat dd { margin-top: .2rem; }
+}

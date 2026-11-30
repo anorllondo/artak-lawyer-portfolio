@@ -1,0 +1,37 @@
+[
+  {
+    "src": "./previews/belova.webp",
+    "title": "Ирина Белова",
+    "href": "./sites/belova/index.html"
+  },
+  {
+    "src": "./previews/lanskaya.webp",
+    "title": "Вера Ланская",
+    "href": "./sites/lanskaya/index.html"
+  },
+  {
+    "src": "./previews/sokolova.webp",
+    "title": "Анна Соколова",
+    "href": "./sites/sokolova/index.html"
+  },
+  {
+    "src": "./previews/mironova.webp",
+    "title": "Алиса Миронова",
+    "href": "./sites/mironova/index.html"
+  },
+  {
+    "src": "./previews/lebedeva.webp",
+    "title": "Елена Лебедева",
+    "href": "./sites/lebedeva/index.html"
+  },
+  {
+    "src": "./previews/orlov.webp",
+    "title": "Алексей Орлов",
+    "href": "./sites/orlov/index.html"
+  },
+  {
+    "src": "./previews/volkova.webp",
+    "title": "Мария Волкова",
+    "href": "./sites/volkova/index.html"
+  }
+]
