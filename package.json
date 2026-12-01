@@ -2,7 +2,7 @@
   "name": "artak-portfolio",
   "private": true,
   "scripts": {
-    "build": "esbuild src/main.tsx --bundle --minify --outfile=dist/portfolio.js"
+    "build": "node scripts/build.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

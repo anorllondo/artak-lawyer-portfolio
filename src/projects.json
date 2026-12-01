@@ -12,10 +12,10 @@
     "mobileSrc": "./previews/lanskaya-mobile.webp"
   },
   {
-    "src": "./previews/sokolova.webp",
+    "src": "./previews/sokolova-hero-desktop.webp",
     "title": "Анна Соколова",
     "href": "./sites/sokolova/index.html",
-    "mobileSrc": "./previews/sokolova-mobile.webp"
+    "mobileSrc": "./previews/sokolova-hero-mobile.webp"
   },
   {
     "src": "./previews/mironova.webp",
