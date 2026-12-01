@@ -17,13 +17,13 @@ function Portfolio() {
           <article className="catalog-project" key={project.href} aria-labelledby={`project-${index}`}>
             <h3 id={`project-${index}`}>{project.title}</h3>
             <div className="catalog-previews">
-              <a className="catalog-preview" href={project.href} aria-label={`Открыть сайт «${project.title}», превью для компьютера`}>
-                <img src={project.src} loading="lazy" decoding="async" alt="" width="1440" height="900" />
-                <span>Компьютер <b aria-hidden="true">↗</b></span>
+              <a className="catalog-preview macbook" href={project.href} aria-label={`Открыть сайт «${project.title}», превью для компьютера`}>
+                <span className="macbook-screen">
+                  <img src={project.src} loading="lazy" decoding="async" alt="" width="1440" height="900" />
+                </span>
               </a>
-              <a className="catalog-preview" href={project.href} aria-label={`Открыть сайт «${project.title}», превью для телефона`}>
+              <a className="catalog-preview iphone" href={project.href} aria-label={`Открыть сайт «${project.title}», превью для телефона`}>
                 <img src={project.mobileSrc} loading="lazy" decoding="async" alt="" width="390" height="844" />
-                <span>Телефон <b aria-hidden="true">↗</b></span>
               </a>
             </div>
           </article>
