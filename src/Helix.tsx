@@ -35,7 +35,7 @@ export interface HelixRibbonHeroProps {
   name?: string
   portrait?: string
   portraitAlt?: string
-  /** Up to twelve ride the ribbon; the first six fill the closing grid. */
+  /** Up to twelve ride the ribbon; the first eight fill the closing grid. */
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
@@ -212,9 +212,9 @@ export default function HelixRibbonHero({
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
   // The ribbon's lower end leaves the screen last, while the grid lands, so
-  // the grid's six sit at its upper end and are gone before their tiles arrive.
+  // the grid tiles sit at its upper end and are gone before they arrive.
   const ribbon = projects.slice(0, 12).reverse()
-  const tiles = projects.slice(0, 7)
+  const tiles = projects.slice(0, 8)
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
 

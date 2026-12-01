@@ -2,36 +2,49 @@
   {
     "src": "./previews/belova.webp",
     "title": "Ирина Белова",
-    "href": "./sites/belova/index.html"
+    "href": "./sites/belova/index.html",
+    "mobileSrc": "./previews/belova-mobile.webp"
   },
   {
     "src": "./previews/lanskaya.webp",
     "title": "Вера Ланская",
-    "href": "./sites/lanskaya/index.html"
+    "href": "./sites/lanskaya/index.html",
+    "mobileSrc": "./previews/lanskaya-mobile.webp"
   },
   {
     "src": "./previews/sokolova.webp",
     "title": "Анна Соколова",
-    "href": "./sites/sokolova/index.html"
+    "href": "./sites/sokolova/index.html",
+    "mobileSrc": "./previews/sokolova-mobile.webp"
   },
   {
     "src": "./previews/mironova.webp",
     "title": "Алиса Миронова",
-    "href": "./sites/mironova/index.html"
+    "href": "./sites/mironova/index.html",
+    "mobileSrc": "./previews/mironova-mobile.webp"
   },
   {
     "src": "./previews/lebedeva.webp",
     "title": "Елена Лебедева",
-    "href": "./sites/lebedeva/index.html"
+    "href": "./sites/lebedeva/index.html",
+    "mobileSrc": "./previews/lebedeva-mobile.webp"
   },
   {
     "src": "./previews/orlov.webp",
     "title": "Алексей Орлов",
-    "href": "./sites/orlov/index.html"
+    "href": "./sites/orlov/index.html",
+    "mobileSrc": "./previews/orlov-mobile.webp"
   },
   {
     "src": "./previews/volkova.webp",
     "title": "Мария Волкова",
-    "href": "./sites/volkova/index.html"
+    "href": "./sites/volkova/index.html",
+    "mobileSrc": "./previews/volkova-mobile.webp"
+  },
+  {
+    "src": "./previews/melnikov.webp",
+    "title": "Павел Мельников",
+    "href": "./sites/melnikov/index.html",
+    "mobileSrc": "./previews/melnikov-mobile.webp"
   }
 ]

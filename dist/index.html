@@ -1,1 +1,35 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Артак Багдасарян · Портфолио сайтов</title><style>*{box-sizing:border-box}body{margin:0;background:#c93326;color:#fff4eb;font-family:Arial,sans-serif}a{color:inherit}.hrh-root .hrh-line{font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.07em}.hrh-card{text-decoration:none}.hrh-card:focus-visible,.catalog a:focus-visible{outline:3px solid currentColor;outline-offset:4px}#projects{background:#f6f1ea;color:#201d1c;padding:clamp(40px,7vw,110px) 4vw}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 22px}h2{font-size:clamp(40px,6vw,100px);letter-spacing:-.07em;margin:0 0 .55em}.catalog a{text-decoration:none}.catalog img{width:100%;height:auto;display:block}.catalog span{display:flex;justify-content:space-between;font-size:22px;font-weight:bold;padding-top:12px}</style><div id="root"></div><script defer src="./portfolio.js"></script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Артак Багдасарян · Портфолио сайтов</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #c93326; color: #fff4eb; font-family: Arial, sans-serif; }
+    a { color: inherit; }
+    .hrh-root .hrh-line { font-family: Arial, sans-serif; font-weight: 900; letter-spacing: -.07em; }
+    .hrh-card { text-decoration: none; }
+    .hrh-card:focus-visible, .catalog-preview:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+    #projects { background: #f6f1ea; color: #201d1c; padding: clamp(40px, 7vw, 110px) 4vw; }
+    #projects h2 { font-size: clamp(40px, 6vw, 100px); letter-spacing: -.07em; margin: 0 0 .55em; }
+    .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+    .catalog-project { min-width: 0; padding-top: 16px; border-top: 1px solid #201d1c35; }
+    .catalog-project h3 { margin: 0 0 16px; font-size: clamp(24px, 2.8vw, 42px); letter-spacing: -.06em; }
+    .catalog-previews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .29fr); align-items: start; gap: clamp(9px, 1.3vw, 18px); }
+    .catalog-preview { display: block; min-width: 0; text-decoration: none; }
+    .catalog-preview img { display: block; width: 100%; height: auto; border: 1px solid #201d1c30; border-radius: 6px; background: #e7ded3; }
+    .catalog-preview span { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding-top: 8px; font-size: clamp(12px, 1.12vw, 15px); font-weight: 700; }
+    .catalog-preview:hover span { color: #9c2a22; text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 780px) {
+      .catalog { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script defer src="./portfolio.js"></script>
+</body>
+</html>
