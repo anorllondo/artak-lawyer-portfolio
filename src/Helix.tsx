@@ -214,7 +214,7 @@ export default function HelixRibbonHero({
   // The ribbon's lower end leaves the screen last, while the grid lands, so
   // the grid tiles sit at its upper end and are gone before they arrive.
   const ribbon = projects.slice(0, 12).reverse()
-  const tiles = projects.slice(0, 8)
+  const tiles = projects
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
 

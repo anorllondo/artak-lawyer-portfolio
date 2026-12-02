@@ -11,7 +11,7 @@ function Portfolio() {
       cta={{label:'Все шаблоны ↗',href:'#projects'}} count={`( ${projects.length} работ )`}
       bio="Разрабатываю сайты на React. В этой подборке — шаблоны для юридической практики." scrollHint="Листайте вниз ↓" />
     <section id="projects" aria-labelledby="title">
-      <h2 id="title">Шаблоны сайтов</h2>
+      <h2 id="title">Кликни для просмотра сайта!</h2>
       <div className="catalog">
         {projects.map((project, index) => (
           <article className="catalog-project" key={project.href} aria-labelledby={`project-${index}`}>
