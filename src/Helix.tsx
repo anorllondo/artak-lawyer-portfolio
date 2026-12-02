@@ -35,7 +35,7 @@ export interface HelixRibbonHeroProps {
   name?: string
   portrait?: string
   portraitAlt?: string
-  /** Up to twelve ride the ribbon; the first eight fill the closing grid. */
+  /** Up to twelve ride the ribbon; all projects fill the closing grid. */
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]

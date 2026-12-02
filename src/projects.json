@@ -52,5 +52,11 @@
     "title": "Дарья Ветрова",
     "href": "./sites/vetrova/index.html",
     "mobileSrc": "./previews/vetrova-mobile.webp"
+  },
+  {
+    "src": "./previews/gromov.webp",
+    "title": "Никита Громов",
+    "href": "./sites/gromov/index.html",
+    "mobileSrc": "./previews/gromov-mobile.webp"
   }
 ]
