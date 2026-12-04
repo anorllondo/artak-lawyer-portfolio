@@ -307,72 +307,27 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.06rem/
 .guide-board { background: var(--paper); }
 .guide-intro { margin-top: .95rem; color: var(--muted); }
 .guides {
-  --guide-overlap: clamp(2.25rem, 5vw, 4.5rem);
-  max-width: 60rem;
-  margin: clamp(1.75rem, 5vw, 4rem) auto 0;
-  padding: 0 clamp(.5rem, 2.5vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: clamp(1.75rem, 5vw, 4rem) 0 0;
+  list-style: none;
 }
-.guide-step { position: relative; pointer-events: none; }
-.guide-step + .guide-step { margin-top: calc(0px - var(--guide-overlap)); }
-.guide-step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  inset: 1.1rem 0 var(--guide-overlap);
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, #997f70 0 5px, transparent 5px 11px);
-  clip-path: polygon(23% 0, calc(23% + 2px) 0, calc(77% + 2px) 100%, 77% 100%);
-}
-.guide-step:nth-child(even)::before {
-  clip-path: polygon(77% 0, calc(77% + 2px) 0, calc(23% + 2px) 100%, 23% 100%);
-}
-.guide-shell { position: relative; width: 46%; pointer-events: auto; }
-.guide-step:nth-child(even) .guide-shell { margin-left: auto; }
 .guide {
-  --guide-angle: 3.5deg;
-  position: relative;
-  padding: 2.65rem .65rem .65rem;
-  border: 1px solid #d4c4b7;
-  border-radius: .75rem;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start;
+  justify-items: start;
+  gap: .85rem;
+  padding: clamp(1.125rem, 2.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
   background: #faf7f1;
-  box-shadow: 0 6px 14px #391b1019;
-  transform: rotate(var(--guide-angle));
 }
-.guide-step:nth-child(even) .guide { --guide-angle: -3.5deg; }
-.guide-pin {
-  position: absolute;
-  top: .62rem;
-  left: calc(50% - 10px);
-  color: var(--red);
-  fill: #ffad99;
-  transform: rotate(-14deg);
-}
-.guide-note { padding: clamp(1rem, 2.1vw, 1.55rem); border-radius: .3rem; }
-.guide-0 .guide-note { background: #f8dccb; }
-.guide-1 .guide-note { background: #d3e3d2; }
-.guide-2 .guide-note { background: #e2daf0; }
-.guide .eyebrow { margin-bottom: .5rem; }
-.guide .guide-note h3 { font-size: clamp(1.55rem, 3vw, 2.7rem); line-height: 1.05; }
-.guide h3 + p { margin-block: .55rem .9rem; }
+.guide h3 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 2.35rem); line-height: 1.05; }
+.guide .guide-summary { margin: 0 0 .4rem; }
 .guide .ea-cta { padding-inline-start: 13px; gap: 9px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .guide { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
-  .guide:focus-within { transform: translateY(-3px) rotate(0); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .guide:hover { transform: translateY(-3px) rotate(0); }
-}
-@media (max-width: 760px) {
-  .guides { --guide-overlap: 0px; max-width: 32rem; padding: 0; }
-  .guide-step + .guide-step { margin-top: 1.4rem; }
-  .guide-step:not(:last-child)::before {
-    inset: 1rem auto -2rem 50%;
-    width: 2px;
-    clip-path: none;
-  }
-  .guide-shell { width: auto; }
-  .guide-step .guide, .guide-step:nth-child(even) .guide { --guide-angle: 0deg; }
-}
 
 /* Use the browser’s scroll animation and keep keyboard focus immediate. */
 @media (prefers-reduced-motion: no-preference) {

@@ -9,17 +9,37 @@
     body { margin: 0; background: #c93326; color: #fff4eb; font-family: Arial, sans-serif; }
     a { color: inherit; }
     .hrh-root .hrh-line { font-family: Arial, sans-serif; font-weight: 900; letter-spacing: -.07em; }
-    .hrh-card { text-decoration: none; }
-    .hrh-card:focus-visible, .catalog-preview:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .catalog-preview:focus-visible, .catalog-card-link:focus-visible { outline: 3px solid #9f271d; outline-offset: 4px; }
 
     #projects { background: #f6f1ea; color: #201d1c; padding: clamp(40px, 7vw, 110px) 4vw; }
     #projects h2 { font-size: clamp(40px, 6vw, 100px); letter-spacing: -.07em; margin: 0 0 .55em; }
     .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
-    .catalog-project { min-width: 0; padding-top: 16px; border-top: 1px solid #201d1c35; }
+    .catalog-project { min-width: 0; padding-top: 16px; border-top: 1px solid #201d1c35; scroll-margin-top: 16px; }
     .catalog-project h3 { margin: 0 0 16px; font-size: clamp(24px, 2.8vw, 42px); letter-spacing: -.06em; }
     .catalog-previews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .27fr); align-items: end; gap: clamp(10px, 1.5vw, 22px); }
     .catalog-preview { display: block; min-width: 0; text-decoration: none; }
     .catalog-preview img { display: block; width: 100%; height: auto; background: #e7ded3; }
+    .catalog-card-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 290px);
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: clamp(18px, 2.4vw, 34px);
+      padding: 10px clamp(10px, 2vw, 20px);
+      border: 1px solid #201d1c26;
+      border-radius: 6px;
+      background: #f0e9df;
+      font-size: clamp(14px, 1.5vw, 17px);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .catalog-card-link:hover { border-color: #9f271d; }
+    .catalog-card-link:hover > span:first-child { color: #9f271d; text-decoration: underline; text-underline-offset: .2em; }
+    .catalog-card-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(5px, .75vw, 12px); }
+    .catalog-card-previews img { display: block; width: 100%; height: auto; border: 1px solid #201d1c24; }
+    .portfolio-credits { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: 18px 4vw; font-size: .9rem; }
+    .portfolio-credits a { text-underline-offset: .2em; }
 
     .macbook { padding-inline: 5%; border-radius: 8px; }
     .macbook-screen {
@@ -83,6 +103,6 @@
 </head>
 <body>
   <div id="root"></div>
-  <script defer src="./portfolio-0e23fa9135a6.js"></script>
+  <script defer src="./portfolio-fbce4344433b.js"></script>
 </body>
 </html>

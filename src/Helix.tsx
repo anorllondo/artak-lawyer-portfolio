@@ -19,6 +19,7 @@ import * as React from "react"
 export type HelixProject = {
   /** Screenshot, about 3:2. */
   href?: string
+  visitingCardHref?: string
   src: string
   /** Caption under the card in the closing grid. */
   title: string
@@ -33,10 +34,10 @@ export interface HelixRibbonHeroProps {
   greeting?: string
   /** Second line, set under the first. */
   name?: string
-  portrait?: string
+  portrait: string
   portraitAlt?: string
   /** Up to twelve ride the ribbon; all projects fill the closing grid. */
-  projects?: HelixProject[]
+  projects: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
   cta?: { label: string; href: string }
@@ -55,30 +56,6 @@ export interface HelixRibbonHeroProps {
 }
 
 const FONT_HREF = "https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap"
-const IMG = "https://kedhar-components.pages.dev/helix-ribbon-hero/"
-
-const DEFAULT_PROJECTS: HelixProject[] = [
-  { src: IMG + "client-01.webp", title: "Client 01" },
-  { src: IMG + "client-02.webp", title: "Client 02" },
-  { src: IMG + "client-03.webp", title: "Client 03" },
-  { src: IMG + "client-04.webp", title: "Client 04" },
-  { src: IMG + "client-05.webp", title: "Client 05" },
-  { src: IMG + "client-06.webp", title: "Client 06" },
-  { src: IMG + "client-07.webp", title: "Client 07" },
-  { src: IMG + "client-08.webp", title: "Client 08" },
-  { src: IMG + "client-09.webp", title: "Index" },
-  { src: IMG + "client-10.webp", title: "Journal" },
-  { src: IMG + "client-11.webp", title: "Studio" },
-  { src: IMG + "client-12.webp", title: "Archive" },
-]
-
-const DEFAULT_LINKS = [
-  { label: "Home", href: "#" },
-  { label: "Services", href: "#" },
-  { label: "About", href: "#" },
-  { label: "Contact", href: "mailto:kedhareswer.12110626@gmail.com" },
-]
-
 // #region motion
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 /** 0 before a, 1 after b, linear between. */
@@ -164,9 +141,13 @@ const CSS = [
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
+  ".hrh-site-link{display:block;color:inherit;text-decoration:none}",
   ".hrh-card-img{position:relative;overflow:hidden;background:#eee}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
-  ".hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
+  ".hrh-cap{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}",
+  ".hrh-cap>span{padding-top:10px}",
+  ".hrh-visiting-link{flex:none;padding:8px 0;color:inherit;font-size:14px;text-transform:none;text-underline-offset:.2em}",
+  ".hrh-site-link:focus-visible,.hrh-visiting-link:focus-visible{outline:2px solid #fff4eb;outline-offset:3px}",
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
@@ -185,14 +166,14 @@ export default function HelixRibbonHero({
   screens = 5,
   greeting = "Hey, I'm",
   name = "Kedhar’",
-  portrait = IMG + "portrait.webp",
-  portraitAlt = "Portrait of Kedhareswer",
-  projects = DEFAULT_PROJECTS,
+  portrait,
+  portraitAlt = "",
+  projects,
   brand = "Kedhareswer",
-  links = DEFAULT_LINKS,
-  cta = { label: "Book a call", href: "mailto:kedhareswer.12110626@gmail.com" },
+  links = [],
+  cta,
   count = "( 12 projects )",
-  bio = "Kedhareswer is a designer and front-end developer making interfaces, identities and motion for Client 1, Client 2 and Client 3.",
+  bio = "",
   scrollHint = "Scroll down",
   background = "#f2140c",
   foreground = "#f7f3ee",
@@ -251,7 +232,11 @@ export default function HelixRibbonHero({
     const grid = gridRef.current
     if (!ready || !root || !stage || !view || !group || !screw || !l1 || !l2 || !port || !countEl || !foot || !grid) return
     const slices = Array.from(screw.children) as HTMLDivElement[]
-    const cards = Array.from(grid.children) as HTMLDivElement[]
+    const cards = Array.from(grid.querySelectorAll<HTMLDivElement>(".hrh-card")).map(element => ({
+      element,
+      image: element.querySelector<HTMLElement>(".hrh-card-img")!,
+      caption: element.querySelector<HTMLElement>(".hrh-cap")!,
+    }))
     const n = ribbon.length
     const S = HELIX.slices
 
@@ -356,16 +341,15 @@ export default function HelixRibbonHero({
       L.cols = cols
       L.tw = (W - 2 * g - (cols - 1) * gx) / cols
       L.th = L.tw / 1.5
-      const capRow = 22
+      const capRow = 34
       const rows = Math.ceil(tiles.length / cols)
       L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
       L.top = navH + (mobile ? 12 : g * 0.6)
       L.slot = tiles.map((_, i) => ({ x: g + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
-      cards.forEach((c) => {
-        const img = c.firstElementChild as HTMLElement
-        img.style.width = px(L.tw)
-        img.style.height = px(L.th)
-        c.style.width = px(L.tw)
+      cards.forEach(({ element, image }) => {
+        image.style.width = px(L.tw)
+        image.style.height = px(L.th)
+        element.style.width = px(L.tw)
       })
       draw(true)
     }
@@ -438,17 +422,15 @@ export default function HelixRibbonHero({
       const endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH
       const baseY = landY + (endY - landY) * scrollY
       for (let i = 0; i < cards.length; i++) {
-        const el = cards[i]
+        const { element: el, image: img, caption: cap } = cards[i]
         const slot = L.slot[i]
         const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i)
         el.style.pointerEvents = t > 0.85 ? "auto" : "none"
-        el.tabIndex = t > 0.85 ? 0 : -1
+        el.inert = t <= 0.85
         if (t <= 0) {
           el.style.opacity = "0"
           continue
         }
-        const img = el.firstElementChild as HTMLElement
-        const cap = el.lastElementChild as HTMLElement
         if (calm) {
           el.style.opacity = String(t)
           el.style.transform = "translate(" + px(slot.x) + "," + px(baseY + slot.y) + ")"
@@ -611,17 +593,19 @@ export default function HelixRibbonHero({
 
         <div ref={gridRef} className="hrh-grid">
           {tiles.map((pr, i) => (
-            <a key={i} className="hrh-card" href={pr.href}>
-              <div className="hrh-card-img">
-                <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
-              </div>
+            <div key={i} className="hrh-card" inert>
+              <a className="hrh-site-link" href={pr.href} aria-label={pr.title}>
+                <div className="hrh-card-img">
+                  <img src={pr.src} alt="" width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                </div>
+              </a>
               <div className="hrh-cap" style={{ opacity: 0 }}>
                 <span>{pr.title}</span>
-                <span>
-                  {i + 1}/{tiles.length}
-                </span>
+                {pr.visitingCardHref
+                  ? <a className="hrh-visiting-link" href={pr.visitingCardHref} aria-label={`Визитка «${pr.title}»`}>Визитка</a>
+                  : <span>{i + 1}/{tiles.length}</span>}
               </div>
-            </a>
+            </div>
           ))}
         </div>
 
@@ -640,7 +624,7 @@ export default function HelixRibbonHero({
               </React.Fragment>
             ))}
           </div>
-          <a href={cta.href}>{cta.label}</a>
+          {cta && <a href={cta.href}>{cta.label}</a>}
         </nav>
       </div>
     </section>

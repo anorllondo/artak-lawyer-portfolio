@@ -3,60 +3,80 @@
     "src": "./previews/belova.webp",
     "title": "Ирина Белова",
     "href": "./sites/belova/index.html",
-    "mobileSrc": "./previews/belova-mobile.webp"
+    "mobileSrc": "./previews/belova-mobile.webp",
+    "slug": "belova",
+    "visitingCard": true
   },
   {
     "src": "./previews/lanskaya.webp",
     "title": "Вера Ланская",
     "href": "./sites/lanskaya/index.html",
-    "mobileSrc": "./previews/lanskaya-mobile.webp"
+    "mobileSrc": "./previews/lanskaya-mobile.webp",
+    "slug": "lanskaya",
+    "visitingCard": true
   },
   {
     "src": "./previews/sokolova-hero-desktop.webp",
     "title": "Анна Соколова",
     "href": "./sites/sokolova/index.html",
-    "mobileSrc": "./previews/sokolova-hero-mobile.webp"
+    "mobileSrc": "./previews/sokolova-hero-mobile.webp",
+    "slug": "sokolova",
+    "visitingCard": true
   },
   {
     "src": "./previews/mironova.webp",
     "title": "Алиса Миронова",
     "href": "./sites/mironova/index.html",
-    "mobileSrc": "./previews/mironova-mobile.webp"
+    "mobileSrc": "./previews/mironova-mobile.webp",
+    "slug": "mironova",
+    "visitingCard": true
   },
   {
     "src": "./previews/lebedeva.webp",
     "title": "Елена Лебедева",
     "href": "./sites/lebedeva/index.html",
-    "mobileSrc": "./previews/lebedeva-mobile.webp"
+    "mobileSrc": "./previews/lebedeva-mobile.webp",
+    "slug": "lebedeva",
+    "visitingCard": true
   },
   {
     "src": "./previews/orlov.webp",
     "title": "Алексей Орлов",
     "href": "./sites/orlov/index.html",
-    "mobileSrc": "./previews/orlov-mobile.webp"
+    "mobileSrc": "./previews/orlov-mobile.webp",
+    "slug": "orlov",
+    "visitingCard": true
   },
   {
     "src": "./previews/volkova.webp",
     "title": "Мария Волкова",
     "href": "./sites/volkova/index.html",
-    "mobileSrc": "./previews/volkova-mobile.webp"
+    "mobileSrc": "./previews/volkova-mobile.webp",
+    "slug": "volkova",
+    "visitingCard": true
   },
   {
     "src": "./previews/melnikov.webp",
     "title": "Павел Мельников",
     "href": "./sites/melnikov/index.html",
-    "mobileSrc": "./previews/melnikov-mobile.webp"
+    "mobileSrc": "./previews/melnikov-mobile.webp",
+    "slug": "melnikov",
+    "visitingCard": true
   },
   {
     "src": "./previews/vetrova.webp",
     "title": "Дарья Ветрова",
     "href": "./sites/vetrova/index.html",
-    "mobileSrc": "./previews/vetrova-mobile.webp"
+    "mobileSrc": "./previews/vetrova-mobile.webp",
+    "slug": "vetrova",
+    "visitingCard": true
   },
   {
     "src": "./previews/gromov.webp",
     "title": "Никита Громов",
     "href": "./sites/gromov/index.html",
-    "mobileSrc": "./previews/gromov-mobile.webp"
+    "mobileSrc": "./previews/gromov-mobile.webp",
+    "slug": "gromov",
+    "visitingCard": true
   }
 ]
