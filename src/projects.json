@@ -16,18 +16,18 @@
     "visitingCard": true
   },
   {
-    "src": "./previews/stanislav-litvinenko.webp",
+    "src": "./previews/stanislav-litvinenko.webp?v=2",
     "title": "Станислав Литвиненко",
     "href": "./sites/stanislav-litvinenko/index.html",
-    "mobileSrc": "./previews/stanislav-litvinenko-mobile.webp",
+    "mobileSrc": "./previews/stanislav-litvinenko-mobile.webp?v=2",
     "slug": "stanislav-litvinenko",
     "visitingCard": true
   },
   {
-    "src": "./previews/vetrov-law.webp",
+    "src": "./previews/vetrov-law.webp?v=2",
     "title": "Александр Ветров",
     "href": "./sites/vetrov-law/index.html",
-    "mobileSrc": "./previews/vetrov-law-mobile.webp",
+    "mobileSrc": "./previews/vetrov-law-mobile.webp?v=2",
     "slug": "vetrov-law",
     "visitingCard": true
   },
