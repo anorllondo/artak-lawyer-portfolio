@@ -50,8 +50,7 @@ function Portfolio() {
     </section>
   </main>
   <footer className="portfolio-credits">
-    <a href="https://21st.dev/@kedhareswer/components/helix-ribbon-hero">Helix Ribbon Hero · Kedhareswer Naidu</a>
-    <a href="./LICENSE-Helix.txt">Лицензия MIT</a>
+    <a href="./licenses.html">Лицензии</a>
   </footer>
   </>
 }
