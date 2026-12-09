@@ -49,9 +49,6 @@ function Portfolio() {
       </div>
     </section>
   </main>
-  <footer className="portfolio-credits">
-    <a href="./licenses.html">Лицензии</a>
-  </footer>
   </>
 }
 createRoot(document.getElementById('root')!).render(<Portfolio/>)
