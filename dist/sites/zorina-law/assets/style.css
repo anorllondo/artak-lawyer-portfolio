@@ -146,7 +146,7 @@ button, summary { cursor: pointer; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: clip;
+  overflow: visible;
   padding: clamp(1rem, 2.5vw, 2.05rem);
   border: 1px solid #203d2a40;
   border-radius: .23rem;
@@ -192,10 +192,42 @@ button, summary { cursor: pointer; }
 .deck-on .dossier-stack { display: block; perspective: 1800px; }
 .deck-on .dossier { position: absolute; inset: 0; backface-visibility: hidden; }
 .deck-on .dossier[aria-hidden="true"] { pointer-events: none; }
-.deck-on .dossier-images { display: block; overflow: clip; border-radius: .2rem; background: var(--green); }
+.deck-on .dossier-images { display: block; perspective: 1300px; }
 .dossier-images figure { position: absolute; inset: 0; overflow: clip; }
 .dossier-images img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dossier-images figure:nth-child(3) img { object-position: 50% 35%; }
+/* Keep the edge faces in the same 3D space as the front of each card. */
+.quick-file, .deck-on .dossier {
+  transform-style: preserve-3d;
+  box-shadow: 0 .55rem 1.15rem #13291d29;
+}
+.quick-file::before, .quick-file::after, .deck-on .dossier::before, .deck-on .dossier::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: color-mix(in srgb, currentColor 32%, var(--forest));
+}
+.quick-file::before, .deck-on .dossier::before {
+  inset: auto 0 0;
+  height: .6rem;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+}
+.quick-file::after, .deck-on .dossier::after {
+  inset: 0 0 0 auto;
+  width: .6rem;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+}
+.deck-on .dossier-stack { perspective: 1300px; }
+.deck-on .dossier-images figure {
+  border-radius: .2rem;
+  backface-visibility: hidden;
+  box-shadow: 0 .6rem 1.6rem #13291d46;
+}
+@media (max-width: 919px), (max-height: 729px), (prefers-reduced-motion: reduce) {
+  .quick-file::before, .quick-file::after { display: none; }
+}
 .dossier-controls { padding-top: 1rem; }
 .dossier-status { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .9rem; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .dossier-status i { position: relative; height: 1px; background: var(--line-inverted); }

@@ -11,7 +11,7 @@
 }
 
 .offers-title {
-  margin: 0 0 -.36em;
+  margin: 0 0 clamp(1.75rem, 3.5vw, 3.5rem);
   padding-block: .09em .025em;
   color: var(--offer-text);
   font-family: var(--type);
@@ -167,7 +167,6 @@
 }
 
 @media (max-width: 760px) {
-  .offers-title { margin-bottom: -.24em; }
   .offers-grid { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
   .offer { padding: clamp(1.15rem, 5vw, 2rem); }
   .offer:first-child { padding-top: clamp(1.75rem, 5vw, 2.45rem); }
