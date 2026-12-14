@@ -8,12 +8,12 @@
     "visitingCard": true
   },
   {
-    "src": "./previews/severnaya-law.webp",
-    "title": "Ирина Северная",
-    "href": "./sites/severnaya-law/index.html",
-    "mobileSrc": "./previews/severnaya-law-mobile.webp",
-    "slug": "severnaya-law",
-    "visitingCard": true
+    "slug": "melnik-law",
+    "title": "Вера Мельник",
+    "src": "./previews/melnik-law.webp",
+    "mobileSrc": "./previews/melnik-law-mobile.webp",
+    "href": "./sites/melnik-law/index.html",
+    "visitingCard": false
   },
   {
     "src": "./previews/stanislav-litvinenko.webp?v=2",
@@ -38,5 +38,45 @@
     "mobileSrc": "./previews/zorina-law-mobile.webp",
     "slug": "zorina-law",
     "visitingCard": true
+  },
+  {
+    "slug": "vorontsov-orange",
+    "title": "Алексей Воронцов",
+    "src": "./previews/vorontsov-orange.webp",
+    "mobileSrc": "./previews/vorontsov-orange-mobile.webp",
+    "href": "./sites/vorontsov-orange/index.html",
+    "visitingCard": false
+  },
+  {
+    "slug": "sokolov-navy",
+    "title": "Илья Соколов",
+    "src": "./previews/sokolov-navy.webp",
+    "mobileSrc": "./previews/sokolov-navy-mobile.webp",
+    "href": "./sites/sokolov-navy/index.html",
+    "visitingCard": false
+  },
+  {
+    "slug": "markova-family",
+    "title": "Елена Маркова",
+    "src": "./previews/markova-family.webp",
+    "mobileSrc": "./previews/markova-family-mobile.webp",
+    "href": "./sites/markova-family/index.html",
+    "visitingCard": false
+  },
+  {
+    "slug": "reznikova-business",
+    "title": "София Резникова",
+    "src": "./previews/reznikova-business.webp",
+    "mobileSrc": "./previews/reznikova-business-mobile.webp",
+    "href": "./sites/reznikova-business/index.html",
+    "visitingCard": false
+  },
+  {
+    "slug": "belov-disputes",
+    "title": "Максим Белов",
+    "src": "./previews/belov-disputes.webp",
+    "mobileSrc": "./previews/belov-disputes-mobile.webp",
+    "href": "./sites/belov-disputes/index.html",
+    "visitingCard": false
   }
 ]
