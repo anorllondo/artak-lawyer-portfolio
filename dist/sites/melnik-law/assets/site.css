@@ -100,7 +100,6 @@ body { background: radial-gradient(ellipse at 82% 10%, #2d343b, transparent 37%)
 .work-grid .work-toolkit ul { padding-left: 1.1rem; margin-top: 1rem; }
 .work-grid p,.work-grid ol { color: #ccd4dd; }
 .work-grid ol li::marker { color: #d9e4ed; }
-.contact { background: radial-gradient(ellipse at 18% 0%, #424b55, transparent 54%); }
 .contact h2 { text-transform: uppercase; }
 .consultation-form { background: #252b33; border-color: #505b67; }
 .consultation-form :is(input,textarea,select) { background: #161c23; border-color: #6b7783; }
