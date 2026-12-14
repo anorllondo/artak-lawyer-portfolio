@@ -23,13 +23,30 @@
     <div class="spread">
       <figure>
         <img src="./assets/zorina-law-front.webp" alt="Рукописное имя над крупной фамилией" width="1200" height="667">
-        <figcaption>Лицевая сторона</figcaption>
+        <figcaption>
+          <span>Лицевая сторона</span>
+          <button type="button" class="view-card" aria-label="На весь экран: Лицевая сторона" hidden>На весь экран</button>
+        </figcaption>
       </figure>
       <figure>
         <img src="./assets/zorina-law-back.webp" alt="Контактный блок, демо QR-код и иллюстрация" width="1200" height="667">
-        <figcaption>Оборот</figcaption>
+        <figcaption>
+          <span>Оборот</span>
+          <button type="button" class="view-card" aria-label="На весь экран: Оборот" hidden>На весь экран</button>
+        </figcaption>
       </figure>
     </div>
   </main>
+  <dialog class="card-viewer" aria-label="Полноэкранный просмотр визитки">
+    <div class="viewer-toolbar">
+      <button type="button" class="flip-card">Другая сторона</button>
+      <button type="button" class="close-viewer" autofocus>Закрыть</button>
+    </div>
+    <div class="viewer-stage">
+      <img alt="" width="1200" height="667">
+    </div>
+    <p class="viewer-side" aria-live="polite"></p>
+  </dialog>
+  <script src="./viewer.js" defer></script>
 </body>
 </html>

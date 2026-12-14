@@ -13,7 +13,7 @@
     "src": "./previews/melnik-law.webp",
     "mobileSrc": "./previews/melnik-law-mobile.webp",
     "href": "./sites/melnik-law/index.html",
-    "visitingCard": false
+    "visitingCard": true
   },
   {
     "src": "./previews/stanislav-litvinenko.webp?v=2",
@@ -45,7 +45,7 @@
     "src": "./previews/vorontsov-orange.webp",
     "mobileSrc": "./previews/vorontsov-orange-mobile.webp",
     "href": "./sites/vorontsov-orange/index.html",
-    "visitingCard": false
+    "visitingCard": true
   },
   {
     "slug": "sokolov-navy",
@@ -53,7 +53,7 @@
     "src": "./previews/sokolov-navy.webp?v=2",
     "mobileSrc": "./previews/sokolov-navy-mobile.webp?v=2",
     "href": "./sites/sokolov-navy/index.html",
-    "visitingCard": false
+    "visitingCard": true
   },
   {
     "slug": "markova-family",
@@ -61,7 +61,7 @@
     "src": "./previews/markova-family.webp",
     "mobileSrc": "./previews/markova-family-mobile.webp",
     "href": "./sites/markova-family/index.html",
-    "visitingCard": false
+    "visitingCard": true
   },
   {
     "slug": "reznikova-business",
@@ -69,7 +69,7 @@
     "src": "./previews/reznikova-business.webp",
     "mobileSrc": "./previews/reznikova-business-mobile.webp",
     "href": "./sites/reznikova-business/index.html",
-    "visitingCard": false
+    "visitingCard": true
   },
   {
     "slug": "belov-disputes",
@@ -77,6 +77,6 @@
     "src": "./previews/belov-disputes.webp",
     "mobileSrc": "./previews/belov-disputes-mobile.webp",
     "href": "./sites/belov-disputes/index.html",
-    "visitingCard": false
+    "visitingCard": true
   }
 ]

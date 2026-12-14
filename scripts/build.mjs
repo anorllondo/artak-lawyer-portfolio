@@ -16,7 +16,10 @@ const visitingCards = await Promise.all(projects.filter(project => project.visit
   const figures = sides.map(({ file, label, alt }) => `
       <figure>
         <img src="./assets/${file}" alt="${alt}" width="1200" height="667">
-        <figcaption>${label}</figcaption>
+        <figcaption>
+          <span>${label}</span>
+          <button type="button" class="view-card" aria-label="На весь экран: ${label}" hidden>На весь экран</button>
+        </figcaption>
       </figure>`).join('')
   return {
     slug,
@@ -45,6 +48,17 @@ const visitingCards = await Promise.all(projects.filter(project => project.visit
     <div class="spread">${figures}
     </div>
   </main>
+  <dialog class="card-viewer" aria-label="Полноэкранный просмотр визитки">
+    <div class="viewer-toolbar">
+      <button type="button" class="flip-card">Другая сторона</button>
+      <button type="button" class="close-viewer" autofocus>Закрыть</button>
+    </div>
+    <div class="viewer-stage">
+      <img alt="" width="1200" height="667">
+    </div>
+    <p class="viewer-side" aria-live="polite"></p>
+  </dialog>
+  <script src="./viewer.js" defer></script>
 </body>
 </html>
 `,
