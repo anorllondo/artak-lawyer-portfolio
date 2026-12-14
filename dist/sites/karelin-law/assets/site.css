@@ -33,3 +33,22 @@ h1,h2,h3,p,blockquote{margin:0}a{color:inherit;text-decoration:none}button,input
 @media(max-width:680px){.hero{min-height:43rem}.hero-content{margin-bottom:1.75rem}.portrait-layer{width:100%;height:78%;left:58%;align-self:end}.portrait-layer img{object-position:center 25%}.hero-lettering{top:4%;font-size:16cqw;transform:translateY(calc(var(--shift,0px)*.5)) scaleY(1.7)}.hero::after{background:linear-gradient(0deg,#0e090a 8%,#0e090ad1 28%,transparent 60%)}.hero-index{display:none}.case-grid,.work-grid,.contact{grid-template-columns:minmax(0,1fr)}.work-grid>*+*{border-left:0;border-top:1px solid var(--line)}.section-head::after{display:none}.section-head{justify-content:space-between}.consultation-pair{grid-template-columns:1fr}.hero h1{font-size:clamp(3rem,14vw,5.5rem)}}
 @media(prefers-reduced-motion:no-preference){.hero-content{animation:appear .72s var(--ease) both}.portrait-layer img{animation:portrait-enter 1.05s var(--ease) both}.compact-nav-panel{transition:opacity .2s,transform .28s var(--ease)}.compact-nav-panel:is([data-starting-style],[data-ending-style]){opacity:0;transform:translateY(-.45rem)}@keyframes appear{from{opacity:0;transform:translateY(1rem)}}@keyframes portrait-enter{from{opacity:0;transform:translateY(1.3rem) scale(1.04)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.case-arrow{transition:none}}
+
+.case-carousel { position: relative; }
+.case-controls { display: flex; justify-content: flex-end; gap: .55rem; margin-bottom: .75rem; }
+.case-controls button {
+  min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: transparent;
+  color: var(--ink); font-size: 1.15rem; line-height: 1; border-radius: 50%;
+}
+.case-controls button:enabled:hover { border-color: var(--red); }
+.case-controls button:disabled { opacity: .38; cursor: default; }
+.case-grid.case-rail {
+  position: relative; grid-template-columns: none; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * clamp(.75rem, 2vw, 1.75rem)) / 3);
+  overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory;
+  padding: .3rem .12rem .95rem; scrollbar-color: var(--muted) var(--line); scrollbar-width: thin;
+}
+.case-rail > .case { scroll-snap-align: start; scroll-margin-left: .12rem; }
+@media (max-width: 900px) { .case-grid.case-rail { grid-auto-columns: 48%; } }
+@media (max-width: 580px) { .case-grid.case-rail { grid-auto-columns: 87%; } }
+.photo-3 { background-image: url(case-0.webp); background-position: 70% 72%; }
