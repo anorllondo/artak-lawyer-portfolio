@@ -50,8 +50,8 @@
   {
     "slug": "sokolov-navy",
     "title": "Илья Соколов",
-    "src": "./previews/sokolov-navy.webp",
-    "mobileSrc": "./previews/sokolov-navy-mobile.webp",
+    "src": "./previews/sokolov-navy.webp?v=2",
+    "mobileSrc": "./previews/sokolov-navy-mobile.webp?v=2",
     "href": "./sites/sokolov-navy/index.html",
     "visitingCard": false
   },
