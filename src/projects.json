@@ -1,17 +1,17 @@
 [
   {
-    "src": "./previews/karelin-law.webp",
+    "src": "./previews/karelin-law.webp?v=2",
     "title": "Антон Карелин",
     "href": "./sites/karelin-law/index.html",
-    "mobileSrc": "./previews/karelin-law-mobile.webp",
+    "mobileSrc": "./previews/karelin-law-mobile.webp?v=2",
     "slug": "karelin-law",
     "visitingCard": true
   },
   {
     "slug": "melnik-law",
     "title": "Вера Мельник",
-    "src": "./previews/melnik-law.webp",
-    "mobileSrc": "./previews/melnik-law-mobile.webp",
+    "src": "./previews/melnik-law.webp?v=2",
+    "mobileSrc": "./previews/melnik-law-mobile.webp?v=2",
     "href": "./sites/melnik-law/index.html",
     "visitingCard": true
   },

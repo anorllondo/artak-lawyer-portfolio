@@ -94,7 +94,6 @@ body { background: radial-gradient(ellipse at 82% 10%, #2d343b, transparent 37%)
 .case-caption,.case-body { padding-inline: .8rem; }
 .case-body a { color: #d6e4f0; }
 .case-no { color: #c3cdd8; }
-.case-arrow { border: 1px solid #687682; padding: .26rem .48rem; border-radius: 50%; }
 .work-grid { grid-template-columns: 1fr 1fr 1fr; }
 .work-grid .work-toolkit { background: #262d35; }
 .work-grid .work-toolkit ul { padding-left: 1.1rem; margin-top: 1rem; }

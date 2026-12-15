@@ -376,7 +376,24 @@ button, summary { cursor: pointer; }
   .section-top > p { justify-self: start; padding: 0; }
   .dossier { min-height: 13.5rem; }
   .principle-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "lines" "images"; gap: 1.35rem; }
-  .collage { min-height: 15.5rem; }
+  .collage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(.35rem, 2vw, .75rem);
+    min-height: 0;
+    perspective: 700px;
+  }
+  .collage figure:nth-child(n) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-width: .2rem;
+    rotate: none;
+  }
+  .collage img { height: auto; }
   .profile-grid { gap: 2.1rem; }
   .drum-list li { gap: .5rem; }
   .footer-top { flex-wrap: wrap; gap: .25rem 1rem; }

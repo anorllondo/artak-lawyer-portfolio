@@ -19,7 +19,7 @@ function Portfolio() {
     <Helix greeting="Я Артак" name="Багдасарян" brand="Артак Багдасарян"
       projects={projects} screens={3} background="#c93326" fontHref={null}
       portrait="./monogram.svg" portraitAlt="Монограмма АБ" links={[]}
-      cta={{label:'Все шаблоны ↗',href:'#projects'}} count={`( ${projects.length} работ )`}
+      cta={{label:'Все шаблоны',href:'#projects'}} count={`( ${projects.length} работ )`}
       bio="Разрабатываю сайты на React. В этой подборке — шаблоны для юридической практики." scrollHint="Листайте вниз ↓" />
     <section id="projects" aria-labelledby="title">
       <h2 id="title">Кликни для просмотра сайта!</h2>
